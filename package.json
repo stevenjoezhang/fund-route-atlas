@@ -1,0 +1,30 @@
+{
+  "name": "fund-route-atlas",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync-data": "node scripts/sync-data.mjs",
+    "dev": "npm run sync-data && vite --host 127.0.0.1",
+    "build": "npm run sync-data && tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "tsx --test src/model.test.ts"
+  },
+  "dependencies": {
+    "cytoscape": "3.35.0",
+    "elkjs": "0.12.2",
+    "lucide-react": "^0.468.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/cytoscape": "^3.21.9",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "tsx": "^4.20.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.0"
+  }
+}
