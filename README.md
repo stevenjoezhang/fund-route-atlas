@@ -2,6 +2,8 @@
 
 React + TypeScript/TSX + Vite 的多来源融合图谱。Cytoscape.js 渲染账户与转账方向，ELK 分层排列节点。所有来源默认同时启用，来源标注在边上。
 
+在线访问：[fund-route-atlas.pages.dev](https://fund-route-atlas.pages.dev/)
+
 ## 本地运行
 
 需要 Node.js 22.12+（或满足 Vite 8 要求的较新版本）。
@@ -14,6 +16,18 @@ npm run build
 ```
 
 开发服务器会打印本地网址。生产输出在 `dist/`，可由静态服务器托管；不能直接双击 HTML 运行模块应用。
+
+## Cloudflare Pages 自动部署
+
+本仓库通过 Cloudflare Pages 原生 GitHub 集成部署，无需在 GitHub 中保存 Cloudflare API 密钥。
+
+- Pages 项目：`fund-route-atlas`
+- 生产分支：`main`；推送后自动测试、构建并更新正式站点。
+- 其他分支：自动生成预览部署。
+- 仓库根目录构建，Node.js 24，构建命令 `npm test && npm run build`，输出目录 `dist`。
+- GitHub 仓库根目录对应本地 `fund-route-atlas/app/`，不是其上一级研究目录。独立检出时使用仓库内的数据及原图快照。
+
+构建设置由 Cloudflare Pages 项目管理；`.openai/hosting.json` 是此前 Sites 部署的元数据，Cloudflare Pages 不使用它。
 
 ## 数据与融合规则
 
