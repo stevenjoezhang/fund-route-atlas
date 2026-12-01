@@ -3,6 +3,7 @@ import cytoscape from "cytoscape";
 import type { Core, StylesheetJson } from "cytoscape";
 import { Plus, Minus, Maximize, RotateCcw, ImageDown } from "lucide-react";
 import { label, SOURCE_META } from "./model";
+import { logoFor } from "./logos";
 import type { Projection, Selection } from "./types";
 const elkPromise = import("elkjs/lib/elk.bundled.js").then(
   (module) => new module.default(),
@@ -39,6 +40,25 @@ const styles: StylesheetJson = [
       "text-max-width": "128px",
       "overlay-opacity": 0,
     },
+  },
+  {
+    selector: "node[hasLogo]",
+    style: {
+      "background-image": "data(logo)",
+      "background-fit": "none",
+      "background-width": "30px",
+      "background-height": "30px",
+      "background-position-x": "8%",
+      "background-position-y": "50%",
+      "background-repeat": "no-repeat",
+      "text-margin-x": 17,
+      "text-max-width": "90px",
+      "font-size": 12,
+    },
+  },
+  {
+    selector: 'node[logoWide]',
+    style: { "background-width": "100px", "background-height": "14px", "background-position-x": "50%", "background-position-y": "20%", "text-margin-x": 0, "text-margin-y": 10 },
   },
   {
     selector: 'node[kind = "group"]',
@@ -222,6 +242,8 @@ export default function Graph({
                 label: label(n),
                 kind: n.kind,
                 color: palette[n.kind] || "#f1f3f5",
+                ...(logoFor(n) ? { logo: logoFor(n), hasLogo: true } : {}),
+                ...(["p-ant-hk", "p-welab"].includes(n.provider_id || "") ? { logoWide: true } : {}),
               },
               position: positions.get(n.id),
             })),

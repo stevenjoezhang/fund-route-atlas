@@ -56,3 +56,7 @@ npm run build
 `public/sources/` 中的第三方图片用于原始资料核对，版权归原作者所有。本仓库公开不意味着这些图片获得了开源授权，也不代表原作者认可本项目。若发现转录错误或图片权利问题，请通过仓库 Issue 联系维护者。
 
 本项目是历史资料的整理与可视化，不提供金融、税务或法律建议，不保证任何转账或投资线路当前可用、合规或适合特定用户。不存在连线仅表示资料未记载，不表示线路不可用；不同来源数量也不等于独立验证次数。
+
+图谱中的机构标识来自 [Simple Icons](https://github.com/simple-icons/simple-icons)、[中国银行标识库](https://github.com/cellier/bank-icon-cn)、[Web3 Icons](https://github.com/0xa3k5/web3icons)、[selfh.st](https://github.com/selfhst/icons)、[global-bank-logos](https://github.com/auraveni/global-bank-logos)、机构官网及其他素材库。部分账户使用所属集团标识，不意味着不同地区实体相同。标识及商标归各自权利人所有，展示不代表机构背书；品牌矢量资源与商标使用可能受各品牌政策限制。
+
+全部 42 个具名机构主体均已匹配标识。汇立、富融、天星、PAObank、FSMOne、iFAST Global Bank、Fiat24、MyFin、胜利证券、长桥、盈立和哈富使用位图，其余为矢量。确切下载地址和格式见 `scripts/collect-bitmap-logos.mjs` 与 `scripts/collect-logos.mjs`；TokenPocket 标识来自其[官方品牌素材包](https://www.tokenpocket.pro/en/brandkit)，IBKR 图形来自 selfh.st。部分是对应机构的 App Store 应用图标，并非官方 logo 文件。天星、PAObank 节点分别使用更名后的 EleBank 和 Ping An Digital Bank 应用标识，原图中的历史名称保留。MyFin 原图主体尚待进一步核验；集合节点不冒用单一机构标识。

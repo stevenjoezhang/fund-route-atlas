@@ -16,6 +16,7 @@ import {
   PanelLeftClose,
 } from "lucide-react";
 import raw from "./data/atlas.json";
+import { logoNote } from "./logos";
 import type { Atlas, Filters, Selection, Claim, TransferEdge } from "./types";
 import {
   project,
@@ -593,6 +594,7 @@ export default function App() {
                 </span>
                 <h2>{label(selectedNode)}</h2>
                 <p className="helper">{selectedNode.label}</p>
+                {logoNote(selectedNode) && <p className="details-note">{logoNote(selectedNode)}</p>}
                 <button
                   className="primary-button focus-button"
                   onClick={() => focus(selectedNode.id)}
